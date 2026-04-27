@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-aura-bg: #fffbf9;
+  --color-aura-accent: #f43f5e;
+  --color-aura-accent-hover: #e11d48;
+  --color-aura-card: #ffffff;
+  --color-aura-text: #0f172a;
+  --color-aura-text-muted: #64748b;
+  --radius-card: 40px;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  .dark {
+    --color-aura-bg: #030405;
+    --color-aura-card: #0d0f12;
+    --color-aura-text: #f8fafc;
+    --color-aura-text-muted: #94a3b8;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-aura-bg text-aura-text font-sans antialiased overflow-x-hidden transition-colors duration-300;
+    min-height: 100vh;
+  }
+}
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: 
+    radial-gradient(circle at 50% -20%, rgba(244, 63, 94, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(20, 184, 166, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 100% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 40%);
+  filter: blur(80px);
+}
+
+.dark .atmosphere {
+  background: 
+    radial-gradient(circle at 50% -20%, rgba(244, 63, 94, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(20, 184, 166, 0.2) 0%, transparent 40%),
+    radial-gradient(circle at 100% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 40%);
+}
+
+.aura-card {
+  @apply bg-aura-card/80 backdrop-blur-xl rounded-[var(--radius-card)] shadow-[0_8px_32px_rgba(0,0,0,0.06)] border border-white/40 dark:border-white/5 p-6;
+}
+
+.dark .aura-card {
+  @apply bg-[#121418]/60 shadow-[0_8px_32px_rgba(0,0,0,0.4)];
+}
+
+.aura-button-primary {
+  @apply bg-aura-accent text-white font-black py-4 rounded-3xl hover:bg-aura-accent-hover active:scale-95 transition-all shadow-xl shadow-rose-500/20 uppercase tracking-widest text-[11px];
+}
+
+.aura-glass {
+  @apply bg-white/40 dark:bg-black/20 backdrop-blur-lg border border-white/20 dark:border-white/10;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.mask-edge-fade {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+}

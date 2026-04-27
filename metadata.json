@@ -1,0 +1,6 @@
+{
+  "name": "Soul: Conexões em Tempo Real",
+  "description": "App para encontrar e conectar-se com pessoas no mesmo espaço físico via proximidade, permitindo chats e encontros espontâneos.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["Real-time Chat", "Proximity Discovery"]
+}
